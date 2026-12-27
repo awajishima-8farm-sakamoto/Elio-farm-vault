@@ -1,6 +1,13 @@
 import { motion } from 'motion/react';
 import { Leaf, Sun, Sprout, Heart, ShoppingBag, MapPin, ChevronDown, Star } from 'lucide-react';
 
+const LINKS = {
+  shop: 'https://8farmcrops.base.shop',
+  line: 'https://line.me/R/ti/p/@507ysnit',
+  instagram: 'https://www.instagram.com/awajishima_8_farm',
+  tiktok: 'https://www.tiktok.com/@awajishima_8_farm',
+};
+
 export default function LandingPage() {
   const fadeInUp = {
     initial: { opacity: 0, y: 20 },
@@ -15,9 +22,9 @@ export default function LandingPage() {
       <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-stone-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
           <div className="font-serif font-bold text-lg sm:text-xl tracking-wider text-stone-900">淡路島8farm</div>
-          <button className="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 sm:px-5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-300 shadow-sm">
+          <a href={LINKS.shop} target="_blank" rel="noopener noreferrer" className="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 sm:px-5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-300 shadow-sm">
             農家直送で購入する
-          </button>
+          </a>
         </div>
       </nav>
 
@@ -47,10 +54,10 @@ export default function LandingPage() {
               生命力あふれる野菜をあなたの食卓へ
             </p>
             <div className="flex justify-center">
-              <button className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-base sm:text-lg font-bold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center gap-2 w-full sm:w-auto max-w-xs sm:max-w-none">
+              <a href={LINKS.shop} target="_blank" rel="noopener noreferrer" className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-base sm:text-lg font-bold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center gap-2 w-full sm:w-auto max-w-xs sm:max-w-none">
                 <ShoppingBag className="w-5 h-5" />
                 今の季節の野菜を見る
-              </button>
+              </a>
             </div>
           </motion.div>
         </div>
@@ -355,9 +362,9 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <button className="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-4 sm:py-5 rounded-xl text-base sm:text-xl font-bold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                <a href={LINKS.shop} target="_blank" rel="noopener noreferrer" className="block text-center w-full bg-emerald-700 hover:bg-emerald-800 text-white py-4 sm:py-5 rounded-xl text-base sm:text-xl font-bold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
                   農家直送でお取り寄せする
-                </button>
+                </a>
                 <p className="mt-3 sm:mt-4 text-xs text-stone-400">
                   ※天候により発送までお時間をいただく場合がございます
                 </p>
@@ -407,7 +414,9 @@ export default function LandingPage() {
             <div className="font-serif text-stone-300 text-lg">淡路島8farm</div>
             <div className="flex items-center gap-3">
               <a
-                href="#"
+                href={LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
                 className="w-9 h-9 rounded-full bg-stone-800 hover:bg-emerald-700 transition-colors flex items-center justify-center"
               >
@@ -416,7 +425,9 @@ export default function LandingPage() {
                 </svg>
               </a>
               <a
-                href="#"
+                href={LINKS.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="TikTok"
                 className="w-9 h-9 rounded-full bg-stone-800 hover:bg-emerald-700 transition-colors flex items-center justify-center"
               >
@@ -424,11 +435,20 @@ export default function LandingPage() {
                   <path d="M14.2 2h2.7c.2 1 .8 2 1.6 2.8.8.8 1.8 1.3 2.9 1.5V9a8 8 0 0 1-4.3-1.3v7.1a5.8 5.8 0 1 1-5.8-5.8h.7v2.8h-.7a3 3 0 1 0 3 3V2Z" />
                 </svg>
               </a>
+              <a
+                href={LINKS.line}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LINE"
+                className="w-9 h-9 rounded-full bg-stone-800 hover:bg-emerald-700 transition-colors flex items-center justify-center"
+              >
+                <span className="text-white text-[10px] font-bold" aria-hidden="true">LINE</span>
+              </a>
             </div>
           </div>
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm">
-            <a href="#" className="hover:text-emerald-400 transition-colors">特定商取引法に基づく表記</a>
-            <a href="#" className="hover:text-emerald-400 transition-colors">お問い合わせ</a>
+            <a href={`${LINKS.shop}/law`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors">特定商取引法に基づく表記</a>
+            <a href={LINKS.line} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors">お問い合わせ</a>
           </div>
           <div className="text-xs">
             &copy; {new Date().getFullYear()} Awajishima 8farm. All Rights Reserved.
