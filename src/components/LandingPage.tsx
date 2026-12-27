@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Leaf, Sun, Sprout, Heart, ShoppingBag, MapPin, ChevronDown, Star } from 'lucide-react';
+import { Leaf, Sun, Sprout, Heart, ShoppingBag, MapPin, ChevronDown, Star, MessageCircle } from 'lucide-react';
 
 const LINKS = {
   shop: 'https://8farmcrops.base.shop',
@@ -22,9 +22,14 @@ export default function LandingPage() {
       <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-stone-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
           <div className="font-serif font-bold text-lg sm:text-xl tracking-wider text-stone-900">淡路島8farm</div>
-          <a href={LINKS.shop} target="_blank" rel="noopener noreferrer" className="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 sm:px-5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-300 shadow-sm">
-            農家直送で購入する
-          </a>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a href={LINKS.line} target="_blank" rel="noopener noreferrer" aria-label="公式LINE" className="bg-[#06C755] hover:bg-[#05b34c] text-white px-3 py-2 sm:px-5 rounded-full text-xs sm:text-sm font-bold transition-colors duration-300 shadow-sm">
+              LINE
+            </a>
+            <a href={LINKS.shop} target="_blank" rel="noopener noreferrer" className="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 sm:px-5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-300 shadow-sm">
+              農家直送で購入する
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -32,7 +37,8 @@ export default function LandingPage() {
       <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="/images/awaji-main.jpg?v=20260505-2" 
+            src="/images/awaji-main.webp"
+            fetchPriority="high"
             alt="淡路島の花畑と海"
             className="w-full h-full object-cover opacity-90"
             referrerPolicy="no-referrer"
@@ -46,7 +52,7 @@ export default function LandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <h1 className="font-serif text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-4 sm:mb-6 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 sm:mb-6 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
               淡路島の大地の恵みのみで<br />ゆっくり大切に育てています
             </h1>
             <p className="text-base sm:text-lg md:text-xl font-medium mb-8 sm:mb-10 text-stone-100 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
@@ -112,7 +118,8 @@ export default function LandingPage() {
             >
               <div className="relative rounded-2xl overflow-hidden shadow-xl sm:shadow-2xl aspect-[4/3]">
                 <img
-                  src="/images/awaji-vegetable.png" 
+                  src="/images/awaji-vegetable.webp"
+                  loading="lazy"
                   alt="味の濃い野菜"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   referrerPolicy="no-referrer"
@@ -150,7 +157,8 @@ export default function LandingPage() {
             >
               <div className="relative rounded-2xl overflow-hidden shadow-xl sm:shadow-2xl aspect-[4/3]">
                 <img
-                  src="/images/awaji-food.png" 
+                  src="/images/awaji-food.webp"
+                  loading="lazy"
                   alt="身体に優しい野菜"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   referrerPolicy="no-referrer"
@@ -195,7 +203,8 @@ export default function LandingPage() {
             <div className="w-full md:w-1/3 shrink-0">
               <div className="w-full aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden shadow-lg relative group">
                 <img
-                  src="/images/awaji2.jpg?v=20260505-1" 
+                  src="/images/awaji2.webp"
+                  loading="lazy"
                   alt="農家さんの写真"
                   className="w-full h-full object-cover object-[62%_50%] group-hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
@@ -374,11 +383,55 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Follow Section */}
+      <section className="py-16 sm:py-20 px-5 sm:px-6 bg-white">
+        <div className="max-w-3xl mx-auto text-center">
+          <motion.div {...fadeInUp}>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 text-stone-900">畑とつながる</h2>
+            <p className="text-stone-600 mb-6 sm:mb-8 text-sm sm:text-base">お問い合わせは公式LINEからどうぞ。</p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+              <a
+                href={LINKS.line}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#06C755] hover:bg-[#05b34c] text-white py-4 px-5 rounded-xl text-base font-bold transition-colors duration-300 shadow-md flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-5 h-5" />
+                公式LINE
+              </a>
+              <a
+                href={LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#C13584] hover:bg-[#a52d70] text-white py-4 px-5 rounded-xl text-base font-bold transition-colors duration-300 shadow-md flex items-center justify-center gap-2"
+              >
+                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
+                  <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5Zm8.9 2.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
+                </svg>
+                Instagram
+              </a>
+              <a
+                href={LINKS.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-stone-900 hover:bg-stone-700 text-white py-4 px-5 rounded-xl text-base font-bold transition-colors duration-300 shadow-md flex items-center justify-center gap-2"
+              >
+                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
+                  <path d="M14.2 2h2.7c.2 1 .8 2 1.6 2.8.8.8 1.8 1.3 2.9 1.5V9a8 8 0 0 1-4.3-1.3v7.1a5.8 5.8 0 1 1-5.8-5.8h.7v2.8h-.7a3 3 0 1 0 3 3V2Z" />
+                </svg>
+                TikTok
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Closing Section */}
       <section className="relative py-20 sm:py-32 px-5 sm:px-6 flex items-center justify-center bg-stone-900 text-white overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-40">
            <img
-            src="/images/sunset1.jpg?v=20260505-1" 
+            src="/images/sunset1.webp"
+            loading="lazy"
             alt="夕暮れの畑"
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
